@@ -3,7 +3,7 @@
 A macOS file associations manager built with SwiftUI, `UniformTypeIdentifiers`, and Launch Services.  
 Target: **macOS 12.0+** (macOS 11 fallback paths included).
 
-![screenshot placeholder](screenshot.jpg)
+![screenshot placeholder](art/screenshot.png)
 
 ---
 
