@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!--
+        Sandboxing is intentionally DISABLED.
+        LSSetDefaultRoleHandlerForContentType requires access to the
+        Launch Services database at ~/Library/Preferences/com.apple.LaunchServices/,
+        which a sandboxed app cannot write to.
+
+        Distribution note: This app cannot be submitted to the Mac App Store
+        with sandbox disabled. For store distribution you would need to use
+        a helper tool via SMJobBless or wait for a public replacement API.
+    -->
+    <key>com.apple.security.app-sandbox</key>
+    <false/>
+
+    <!--
+        Allow reading arbitrary files (needed to resolve app icons
+        and bundle info from arbitrary paths in /Applications).
+    -->
+    <key>com.apple.security.files.all</key>
+    <true/>
+</dict>
+</plist>
