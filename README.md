@@ -90,6 +90,20 @@ The cleanest path today is to ship this as a standalone `.app` and optionally ad
 
 ---
 
+## Releasing
+
+CI builds every push and pull request. Releases are built, signed with Developer ID, notarized and published by GitHub Actions when a version tag is pushed.
+
+1. **Bump the version** — set `MARKETING_VERSION` (target → General → Version) to the new three-part version, e.g. `1.1.0`, and commit.
+2. **Tag it** — the tag must match `MARKETING_VERSION` (no `v` prefix), and its message becomes the release notes:
+   ```sh
+   git tag -a 1.1.0 -m "1.1.0" -m "- What changed in this release"
+   git push origin 1.1.0
+   ```
+3. **Done** — the workflow uploads `FileAssocManager-1.1.0.zip` to the GitHub release and asks the Homebrew tap to update. A tag like `1.1.0-beta.1` is published as a prerelease (no Homebrew update).
+
+---
+
 ## License
 
 MIT
